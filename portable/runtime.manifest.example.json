@@ -1,0 +1,8 @@
+{
+  "gateway": {
+    "command": "<gateway command that loads the USB model into host GPU memory>",
+    "baseURL": "http://127.0.0.1:8080/v1",
+    "healthURL": "http://127.0.0.1:8080/health",
+    "startupTimeoutMs": 120000
+  }
+}

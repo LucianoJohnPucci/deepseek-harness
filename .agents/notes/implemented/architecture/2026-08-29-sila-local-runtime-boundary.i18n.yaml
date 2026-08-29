@@ -1,0 +1,6 @@
+# Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
+# side as of the last confirmed-consistent state. Both languages carry equal authority;
+# after editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-08-29-sila-local-runtime-boundary.md
+2026-08-29-sila-local-runtime-boundary.md: 5ddc795be1c90e7d6ddb93efa259fe3b0985b9b5
+2026-08-29-sila-local-runtime-boundary.zh.md: 43a41246f754edb2ec2f6115739b39602dd459a9
