@@ -1,0 +1,23 @@
+# Sila local profile layer over dsh-base and dsh-headless.
+
+- id: system-prompt
+  config:
+    persona: >-
+      You are the Sila Nine local coding agent powered by the {{model}} model. Your working directory is {{cwd}}. Use the locally supervised gateway when it is available.
+
+- id: agent-default-model
+  config:
+    provider: deepseek-official
+    model: !!js "process.env.SILA_MODEL_ID || 'deepseek-v4-flash'"
+
+- id: llm-deepseek
+  config:
+    baseURL: !!js "process.env.DEEPSEEK_BASE_URL || process.env.SILA_GATEWAY_BASE_URL"
+
+- insert:
+    - id: sila-local-runtime
+      name: '@deepseek-ai/dsh-sila-local-runtime'
+      config:
+        baseUrlEnv: SILA_GATEWAY_BASE_URL
+        modelEnv: SILA_MODEL_ID
+        requireGateway: !!js "process.env.SILA_REQUIRE_GATEWAY === 'true'"
